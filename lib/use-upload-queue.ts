@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { deleteClip, listClips, saveClip, type LocalClip } from "./clip-db";
 import { UploadError, uploadClip } from "./upload";
+import type { Recording } from "./types";
 
 export type QueueItem = LocalClip & { progress: number; uploading: boolean };
 
@@ -11,12 +12,12 @@ export type QueueItem = LocalClip & { progress: number; uploading: boolean };
  * uploaded one at a time, removed only after the server confirms, and retried
  * automatically when the connection returns.
  */
-export function useUploadQueue(roomId: string, onUploaded: () => void) {
+export function useUploadQueue(roomId: string, onUploaded: (recording: Recording) => void) {
   const [items, setItems] = useState<QueueItem[]>([]);
   const [storageError, setStorageError] = useState(false);
   const running = useRef(false);
   const itemsRef = useRef<QueueItem[]>([]);
-  const onUploadedRef = useRef(onUploaded);
+  const onUploadedRef = useRef<(recording: Recording) => void>(onUploaded);
   useEffect(() => {
     onUploadedRef.current = onUploaded;
   }, [onUploaded]);
@@ -42,12 +43,12 @@ export function useUploadQueue(roomId: string, onUploaded: () => void) {
         if (!next) break;
         patch(next.id, { uploading: true, progress: 0 });
         try {
-          await uploadClip(roomId, next.blob, next.mime, next.durationSec, (f) =>
+          const recording = await uploadClip(roomId, next.blob, next.mime, next.durationSec, (f) =>
             patch(next.id, { progress: f }),
           );
           await deleteClip(next.id).catch(() => {});
           update((prev) => prev.filter((i) => i.id !== next.id));
-          onUploadedRef.current();
+          onUploadedRef.current(recording);
         } catch (e) {
           const err = e instanceof UploadError ? e : new UploadError("Upload failed.", true);
           if (err.retryable) {

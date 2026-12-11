@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatBytes, formatDuration, formatRemaining, timeAgo } from "@/lib/format";
 import { rememberRoom } from "@/lib/recent-rooms";
-import type { RoomResponse } from "@/lib/types";
+import type { RoomResponse, Recording } from "@/lib/types";
 import { useUploadQueue } from "@/lib/use-upload-queue";
 import { Icon } from "./icon";
 import { Mark } from "./logo";
@@ -41,7 +41,9 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
     }
   }, [id]);
 
-  const queue = useUploadQueue(id, load);
+  const queue = useUploadQueue(id, (recording: Recording) => {
+    setData((prev: RoomResponse | null) => prev ? { ...prev, recordings: [...prev.recordings, recording] } : null);
+  });
 
   useEffect(() => {
     void load(); // eslint-disable-line react-hooks/set-state-in-effect -- initial data fetch
@@ -168,9 +170,9 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
           </div>
         ) : (
           <ul className="grid grid-cols-2 gap-3">
-            {recordings.map((r) => (
+            {recordings.map((r: Recording) => (
               <li key={r.id} className="card animate-rise overflow-hidden">
-                <video src={`${r.url}#t=0.1`} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-black object-cover" />
+                <video src={`${r.url}#t=0.1`} controls playsInline preload="none" className="aspect-[9/16] w-full bg-black object-cover" />
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <div className="min-w-0 text-xs text-muted">
                     <p className="font-bold text-cream">{formatDuration(r.durationSec)} · {formatBytes(r.size)}</p>
