@@ -1,5 +1,5 @@
 /* ROOM service worker — offline shell + safe caching. Never touches /api. */
-const VERSION = "room-v1";
+const VERSION = "room-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE = ["/offline.html", "/brand/room-mark.svg", "/icons/icon-192.png"];

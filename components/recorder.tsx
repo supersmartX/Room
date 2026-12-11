@@ -149,12 +149,24 @@ export function Recorder({
       lockRef.current?.release().catch(() => {});
       const type = rec.mimeType || mime || "video/webm";
       const blob = new Blob(chunks, { type });
-      const durationSec = Math.min(maxSeconds, (Date.now() - startedAt.current) / 1000);
       if (!blob.size) {
         setPhase({ kind: "error", title: "Nothing was recorded", text: "The recording came out empty. Please try again.", fallback: true });
         return;
       }
-      setPhase({ kind: "review", result: { blob, mime: type, durationSec }, url: URL.createObjectURL(blob) });
+      // Probe actual duration from blob metadata (WebM headers can be inaccurate)
+      const url = URL.createObjectURL(blob);
+      const probe = document.createElement("video");
+      probe.preload = "metadata";
+      probe.onloadedmetadata = () => {
+        const actualDuration = Number.isFinite(probe.duration) ? probe.duration : Math.min(maxSeconds, (Date.now() - startedAt.current) / 1000);
+        const durationSec = Math.min(maxSeconds, actualDuration);
+        setPhase({ kind: "review", result: { blob, mime: type, durationSec }, url });
+      };
+      probe.onerror = () => {
+        const durationSec = Math.min(maxSeconds, (Date.now() - startedAt.current) / 1000);
+        setPhase({ kind: "review", result: { blob, mime: type, durationSec }, url });
+      };
+      probe.src = url;
     };
     recRef.current = rec;
     startedAt.current = Date.now();
