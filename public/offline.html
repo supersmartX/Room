@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0813">
+<title>ROOM — Offline</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center;
+    background:radial-gradient(60% 40% at 50% 0%,#2b1c38 0%,#0e0813 70%);color:#f6f1e8;
+    font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:340px}
+  img{width:120px;height:120px;margin-bottom:8px}
+  h1{font-size:28px;line-height:1.15;margin:8px 0;font-weight:800;letter-spacing:-.02em}
+  p{color:#cfc6d6;line-height:1.5;margin:0 0 24px}
+  button{font:inherit;font-weight:700;color:#1a0d0b;background:#ff705e;border:0;border-radius:999px;padding:16px 28px;min-height:52px;cursor:pointer}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff705e;margin-right:8px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/brand/room-mark.svg" alt="">
+  <h1>You're offline<span style="color:#ff705e">.</span></h1>
+  <p>ROOM needs a connection to open a room. Anything you already recorded is saved on this device and will upload when you're back online.</p>
+  <button onclick="location.reload()">Try again</button>
+</main>
+<script>addEventListener("online",()=>location.reload())</script>
+</body>
+</html>

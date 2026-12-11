@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">ROOM app icon</title>
+  <rect width="512" height="512" rx="116" fill="#0B0A0F"/>
+  <g transform="translate(80 80) scale(1.48)">
+  <title id="title">ROOM brand mark</title>
+  <desc id="desc">Three overlapping colorful organic forms surrounding a play symbol.</desc>
+  <defs>
+    <linearGradient id="coral" x1="25" y1="30" x2="150" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9A45"/><stop offset="1" stop-color="#FF5D70"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="125" y1="85" x2="220" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8F85B"/><stop offset="1" stop-color="#A9E82F"/>
+    </linearGradient>
+    <linearGradient id="lilac" x1="35" y1="140" x2="135" y2="225" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D18AFF"/><stop offset="1" stop-color="#9360F2"/>
+    </linearGradient>
+  </defs>
+  <path d="M84 25C48 17 20 47 26 83c5 31 36 52 72 69 28 13 54-8 50-38-4-33-28-81-64-89Z" fill="url(#coral)"/>
+  <path d="M153 78c34-10 68 13 66 51-2 36-31 68-65 72-31 4-51-19-43-49 8-31 15-64 42-74Z" fill="url(#lime)"/>
+  <path d="M31 143c11-31 44-44 73-28 30 16 48 47 36 76-12 30-47 43-78 28-31-15-43-45-31-76Z" fill="url(#lilac)"/>
+  <path d="M96 82c17-10 39-8 54 3l24 18c13 10 13 29 0 39l-45 35c-18 14-44 1-44-22v-49c0-10 4-19 11-24Z" fill="#17141C"/>
+  <path d="M117 111c0-7 8-11 14-7l27 18c6 4 6 12 0 16l-27 18c-6 4-14 0-14-7v-38Z" fill="#FFF7ED"/>
+  <path d="M179 22l7-17M198 39l13-12M211 62l18-3" stroke="#C6F36B" stroke-width="9" stroke-linecap="round"/>
+</g>
+</svg>
