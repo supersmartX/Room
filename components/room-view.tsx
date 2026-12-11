@@ -84,7 +84,7 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
   const pct = Math.min(100, Math.max((usage.bytes / usage.maxBytes) * 100, (usage.clips / usage.maxClips) * 100));
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-2xl px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+    <main className="mx-auto min-h-dvh w-full px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
       <header className="flex items-center gap-3">
         <Link href="/" aria-label="ROOM home"><Mark size={34} /></Link>
         <div className="min-w-0 flex-1">
@@ -170,7 +170,7 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
           <ul className="grid grid-cols-2 gap-3">
             {recordings.map((r) => (
               <li key={r.id} className="card animate-rise overflow-hidden">
-                <video src={`${r.url}#t=0.1`} controls playsInline preload="metadata" className="aspect-[3/4] w-full bg-black object-cover" />
+                <video src={`${r.url}#t=0.1`} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-black object-cover" />
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <div className="min-w-0 text-xs text-muted">
                     <p className="font-bold text-cream">{formatDuration(r.durationSec)} · {formatBytes(r.size)}</p>

@@ -18,7 +18,7 @@ export function InstallButton() {
       e.preventDefault();
       setEvt(e as BIPEvent);
     };
-    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("beforeinstallprompt", onPrompt, { passive: false });
     const onInstalled = () => setEvt(null);
     window.addEventListener("appinstalled", onInstalled);
     if (/iphone|ipad|ipod/i.test(navigator.userAgent)) setIos(true); // eslint-disable-line react-hooks/set-state-in-effect -- UA is client-only

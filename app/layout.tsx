@@ -30,7 +30,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="font-sans antialiased">
-        {children}
+        <div className="relative z-0 min-h-dvh w-full max-w-[390px] mx-auto bg-plum-950 bg-[radial-gradient(70%_45%_at_85%_-5%,rgb(184_162_255/0.18),transparent_70%),radial-gradient(60%_40%_at_0%_0%,rgb(255_112_94/0.16),transparent_70%)]">
+          {children}
+        </div>
         <SwRegister />
       </body>
     </html>
