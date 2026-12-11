@@ -45,7 +45,7 @@ function s3(): S3Client {
   return _s3;
 }
 
-const root = path.resolve(/*turbopackIgnore: true*/ process.env.ROOM_DATA_DIR || ".data");
+const root = path.resolve(/*turbopackIgnore: true*/ process.env.ROOM_DATA_DIR || (process.env.VERCEL ? "/tmp/.data" : ".data"));
 // Keys are built only from validated ids, but guard anyway.
 function diskPath(key: string): string {
   const p = path.resolve(root, key);

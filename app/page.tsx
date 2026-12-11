@@ -24,6 +24,7 @@ export default function Home() {
         <div className="animate-float mx-auto mb-6 w-44 drop-shadow-[0_20px_40px_rgba(184,162,255,0.25)]">
           <Mark size={176} />
         </div>
+        <p className="mb-3 text-center text-xs font-bold tracking-widest uppercase text-coral">✨ Made for December Nights &amp; NYE</p>
         <h1 className="animate-rise text-center text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em]">
           Everyone captures.
           <br />
@@ -32,7 +33,7 @@ export default function Home() {
           </span>
         </h1>
         <p className="mx-auto mt-4 max-w-xs text-center text-base leading-relaxed text-muted">
-          Start a room, share the link, and collect every friend&apos;s video in one place. No sign-up. No setup.
+          Stop chasing friends for party clips. From Christmas dinners to NYE fireworks, start a room, share the QR, and turn every angle into one seamless gallery. No sign-up. No setup.
         </p>
 
         <div className="mt-8">
