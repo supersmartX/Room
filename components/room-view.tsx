@@ -172,7 +172,7 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
           <ul className="grid grid-cols-2 gap-3">
             {recordings.map((r: Recording) => (
               <li key={r.id} className="card animate-rise overflow-hidden">
-                <video src={`${r.url}#t=0.1`} controls playsInline preload="none" className="aspect-[9/16] w-full bg-black object-cover" />
+                <video src={r.url} poster={`${r.url}#t=1`} controls playsInline preload="metadata" className="aspect-[9/16] w-full bg-plum-800 object-cover" />
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <div className="min-w-0 text-xs text-muted">
                     <p className="font-bold text-cream">{formatDuration(r.durationSec)} · {formatBytes(r.size)}</p>
