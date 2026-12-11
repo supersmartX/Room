@@ -1,26 +1,27 @@
 "use client";
 
 import QRCode from "qrcode";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function ShareSheet({ roomName, roomId, onClose }: { roomName: string; roomId: string; onClose: () => void }) {
-  const [qr, setQr] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [url] = useState(() => `${window.location.origin}/r/${roomId}`);
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
+  // Generate QR as SVG string synchronously for instant render (no async delay)
+  const qrSvg = useMemo(() => {
+    try {
+      return QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#0e0813", light: "#f6f1e8" } });
+    } catch {
+      return null;
+    }
+  }, [url]);
+
   useEffect(() => {
-    let alive = true;
-    QRCode.toDataURL(url, { margin: 1, width: 520, errorCorrectionLevel: "M", color: { dark: "#0e0813", light: "#f6f1e8" } })
-      .then((d) => alive && setQr(d))
-      .catch(() => {});
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => {
-      alive = false;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [url, onClose]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   async function copy() {
     try {
@@ -39,8 +40,11 @@ export function ShareSheet({ roomName, roomId, onClose }: { roomName: string; ro
         <h2 className="text-center text-2xl font-extrabold tracking-tight">Invite to {roomName}</h2>
         <p className="mt-1 text-center text-sm text-muted">Friends scan or open the link — no account needed.</p>
         <div className="mx-auto mt-5 aspect-square w-56 overflow-hidden rounded-3xl bg-cream p-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {qr ? <img src={qr} alt={`QR code to join ${roomName}`} className="size-full" /> : <div className="size-full animate-pulse rounded-2xl bg-plum-700/20" />}
+          {qrSvg ? (
+            <div className="size-full" role="img" aria-label={`QR code to join ${roomName}`} dangerouslySetInnerHTML={{ __html: qrSvg }} />
+          ) : (
+            <div className="size-full animate-pulse rounded-2xl bg-plum-700/20" />
+          )}
         </div>
         <p className="mt-4 break-all rounded-xl bg-plum-950/60 px-4 py-3 text-center text-sm text-lilac">{url}</p>
         <div className="mt-4 grid grid-cols-2 gap-3">

@@ -10,6 +10,7 @@ import { Icon } from "./icon";
 import { Mark } from "./logo";
 import { Recorder } from "./recorder";
 import { ShareSheet } from "./share-sheet";
+import { LiveMultiCamGrid } from "./LiveMultiCamGrid";
 
 type Gone = "missing" | "expired";
 
@@ -111,6 +112,14 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
           This room clears {formatRemaining(remaining).replace(" left", "")} from now. Download any clips you want to keep.
         </p>
       )}
+
+      <section aria-label="Live cameras" className="mt-5">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="size-2 rounded-full bg-lime animate-pulse" aria-hidden />
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted">Live now</h2>
+        </div>
+        <LiveMultiCamGrid roomId={id} />
+      </section>
 
       <button
         onClick={() => setRecording(true)}
