@@ -11,6 +11,7 @@ import { Mark } from "./logo";
 import { Recorder } from "./recorder";
 import { ShareSheet } from "./share-sheet";
 import { LiveMultiCamGrid } from "./LiveMultiCamGrid";
+import { CrewPosterGallery } from "./CrewPosterGallery";
 
 type Gone = "missing" | "expired";
 
@@ -194,6 +195,8 @@ export function RoomView({ id, justCreated }: { id: string; justCreated: boolean
           </ul>
         )}
       </section>
+
+      <CrewPosterGallery recordings={recordings} roomName={room.name} />
 
       <footer className="mt-8 rounded-2xl bg-plum-800/60 p-4 text-xs leading-relaxed text-muted">
         <div className="mb-2 flex items-center justify-between font-bold text-cream/90">
